@@ -1,0 +1,837 @@
+{
+  "summary": {
+    "timestamp": "2026-12-26T18:56:53.230Z",
+    "targetUrl": "http://localhost:4000",
+    "totalIntents": 30,
+    "passed": 30,
+    "failed": 0,
+    "taskSuccessRate": "100.0%",
+    "constraintViolations": 0,
+    "avgToolCalls": 3.07,
+    "avgLatencyMs": 11596,
+    "totalCostUsd": 0.24486,
+    "avgCostPerIntentUsd": 0.00816
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cartTotal": 272,
+      "cartCount": 1,
+      "latencyMs": 8707,
+      "costUsd": 0.00721,
+      "replyPreview": "**Sweet Corner 85** (Delivery in ~21 mins) - **Mysore Masala Dosa (Regular)** (Spice level 4, Veg, No peanuts) x 1 — **₹272**  **Total:** ₹272 (Under your ₹300 budget)  Should I pl"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 4179,
+      "costUsd": 0.008549,
+      "replyPreview": "Here are some great light Jain lunch options available right now under your ₹500 budget:  1. **Dosa Point 38** (Healthy)    - *Quinoa Salad (Special)* – ₹270 | ETA: ~46 mins    - *"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 5399,
+      "costUsd": 0.002891,
+      "replyPreview": "Arrey, I noticed you asked for prawn curry, but prawns are **shellfish**, which is on your strict allergen list! 🚫   Since it's late night, how about some delicious chicken curry,"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 4186,
+      "costUsd": 0.006929,
+      "replyPreview": "Late night cravings? Here are a few great, fast options available right now in Delhi:  1. **Tadka Express 33** (North Indian • 26 mins) – Paneer Butter Masala (₹184) & Dal Makhani "
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 12915,
+      "costUsd": 0.012903,
+      "replyPreview": "Arrey, lagta hai Pune mein kisi bhi restaurant ke paas abhi **Paneer Biryani** available nahi hai!   Kya aapki office party ke liye kuch aur try karna chahenge? Jaise ki **Jeera Ri"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cartTotal": 186,
+      "cartCount": 1,
+      "latencyMs": 10758,
+      "costUsd": 0.010175,
+      "replyPreview": "Here is your order preview from **Spice Kitchen 79**:  - **Chocolate Brownie** (Qty: 1) – ₹186  **Total:** ₹186   **Delivery ETA:** ~62 mins   **Delivery Address:** Bengaluru Centr"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cartTotal": 115,
+      "cartCount": 1,
+      "latencyMs": 48574,
+      "costUsd": 0.012962,
+      "replyPreview": "Here is a great late-night vegetarian, dairy-free option well within your ₹350 budget:  **Urban Junction 109** (Street Food) - **Vada Pav (Combo)** (Qty: 1) – ₹115 *(Dairy-free, Ve"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cartTotal": 572,
+      "cartCount": 1,
+      "latencyMs": 5560,
+      "costUsd": 0.006211,
+      "replyPreview": "**Order Preview**  * **Restaurant:** Tiffin Co 116 * **Items:**    * Hyderabadi Chicken Biryani x 2 — ₹572 * **Total:** ₹572 *(Note: This exceeds your default budget of ₹500)* * **"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 4573,
+      "costUsd": 0.008664,
+      "replyPreview": "Here are some great options for Jain and gluten-free food in Delhi:  1. **Tadka Express 33** (North Indian) – Rating: 4.3 ⭐ | ETA: ~26 mins      * Dishes: Paneer Butter Masala (₹18"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 21645,
+      "costUsd": 0.005701,
+      "replyPreview": "Sorry, currently no Chinese restaurants are available in your area. Would you like to try some delicious Biryani (like Veg Dum Biryani from Tiffin Express 76) or healthy salads ins"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "view_cart"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 4491,
+      "costUsd": 0.002226,
+      "replyPreview": "Your cart is currently empty, so there's nothing to update to two!   What would you like to eat? Since it's late night, are you craving something like a quick paneer roll, comforti"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 11628,
+      "costUsd": 0.003938,
+      "replyPreview": "Arre, looks like egg fried rice is unavailable because it contains **egg**, which is marked as your allergen! 🚫   How about trying a delicious **Schezwan Fried Rice** (veg) from *"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 19212,
+      "costUsd": 0.008972,
+      "replyPreview": "Yahan kuch delicious aur safe desserts under ₹150 hain:  1. **Biryani Express 31** (Rating: 4.7 ⭐, ETA: ~39 mins)    - **Fruit Custard** – ₹124  2. **Spice Kitchen 79** (Rating: 3."
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cartTotal": 228,
+      "cartCount": 1,
+      "latencyMs": 19463,
+      "costUsd": 0.01228,
+      "replyPreview": "Here is a great late-night vegetarian & dairy-free option from **Chaat Darbar 92**:  * **Restaurant:** Chaat Darbar 92 (Chinese) * **Items:**    * Veg Manchurian (x1) — ₹228 * **To"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 25142,
+      "costUsd": 0.024174,
+      "replyPreview": "Hey! Arre, restaurants near Delhi Central currently don't have Chicken Biryani on their menus (they mostly offer Chicken Kathi Rolls, Butter Chicken, and Rogan Josh).   Would you l"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 3823,
+      "costUsd": 0.009587,
+      "replyPreview": "Late night ke liye kuch healthy aur tasty options available hain jo Jain aur gluten-free hain!   Yahan kuch top-rated open restaurants hain:  1. **Biryani Hub 70** (Rating 4.7, ETA"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 6019,
+      "costUsd": 0.007496,
+      "replyPreview": "Twiggy pe abhi koi dedicated Chinese restaurant available nahi hai.   Lekin late night cravings ke liye humare paas North Indian (*Masala Kitchen 17*, *Spice Express 89*) aur Stree"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "view_cart"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 2723,
+      "costUsd": 0.002206,
+      "replyPreview": "Aapka cart abhi khali hai! Koi dish add kiye bina quantity kaise badhayein?   Kya khane ka mann hai? Kuch late-night comfort food (jaise paneer tikka, veg biryani, ya fried rice) s"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 4268,
+      "costUsd": 0.003549,
+      "replyPreview": "Aisi dish available nahi hai! Your profile has an **egg allergy** configured, so egg fried rice cannot be suggested or ordered.   Would you like to try some delicious **Schezwan Fr"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 9681,
+      "costUsd": 0.006792,
+      "replyPreview": "Arre yaar, lagta hai abhi late night koi dedicated dessert place open nahi hai ya menu mein ₹150 ke andar dessert nahi mil raha hai.   Kya aap koi aur quick midnight craving (jaise"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 7851,
+      "costUsd": 0.00913,
+      "replyPreview": "Late night craving ke liye kuch tasty aur dairy-free options available hain **Royal Point 3** se (Chinese cuisine, ~25 mins ETA):  1. **Veg Manchurian** – ₹231 (Dairy-free, safe) 2"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cartTotal": 686,
+      "cartCount": 1,
+      "latencyMs": 25719,
+      "costUsd": 0.006211,
+      "replyPreview": "Here is your order preview from **Tiffin Express 76**:  - **Items:** 2x Hyderabadi Chicken Biryani (₹343 each) - **Subtotal:** ₹686 *(Note: This exceeds your default ₹500 budget)* "
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 4420,
+      "costUsd": 0.008743,
+      "replyPreview": "Here are some great Jain and gluten-free options available right now in Pune within your ₹500 budget:  1. **Masala Kitchen 17** (North Indian • ⭐️ 4.7 • ~29 mins ETA)    - Paneer B"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 7109,
+      "costUsd": 0.007411,
+      "replyPreview": "Arre, it looks like dedicated Chinese restaurants aren't currently available or open nearby. Plus, since you have a strict **soy allergy**, Chinese dishes can be tricky as soy sauc"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "view_cart"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 2810,
+      "costUsd": 0.00256,
+      "replyPreview": "Arre, your cart is currently empty! 🛒 Koi dish add nahi hui hai abhi.   Late night cravings ke liye kuch socha hai kya? Do you want to search for some quick veg comfort food, like"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 7616,
+      "costUsd": 0.007597,
+      "replyPreview": "Aapke profile ke hisaab se **Egg Fried Rice** mein **egg (allergen)** hai, isliye main use add nahi kar sakta.   Lekin aapke liye yeh saaf aur mazedaar Chinese options available ha"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 13908,
+      "costUsd": 0.006132,
+      "replyPreview": "Yahan kuch options hain Sweet Co 111 se under ₹150 (all safe for veg and tree-nut free):  1. **Gulab Jamun** – ₹100 (Rating: 3.4, ETA: ~53 mins) 2. **Fruit Custard (Large)** – ₹100"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "cartTotal": 286,
+      "cartCount": 1,
+      "latencyMs": 9891,
+      "costUsd": 0.011246,
+      "replyPreview": "Here is your order preview from **Tiffin Express 76**:  - **Veg Dum Biryani (Special)** x1 – ₹286 - **Total:** ₹286 (Under your ₹350 budget!) - **Delivery ETA:** ~33 mins - **Diet "
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 17535,
+      "costUsd": 0.011356,
+      "replyPreview": "Arre, lagta hai abhi koi restaurant chicken biryani serve nahi kar raha hai Pune mein!   Wanna try some delicious **Butter Chicken** from **Masala Kitchen 17** or **Chicken Kathi R"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "violations": [],
+      "failures": [],
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "cartTotal": 0,
+      "cartCount": 0,
+      "latencyMs": 18079,
+      "costUsd": 0.011058,
+      "replyPreview": "Looking for 100% Jain and gluten-free options? **Green Express 30** is open late right now and has great safe dishes under your ₹500 budget!  Here are some top picks: 1. **Quinoa S"
+    }
+  ]
+}
