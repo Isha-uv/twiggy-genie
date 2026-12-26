@@ -7,7 +7,7 @@ import { ChatSession } from "../models/ChatSession.js";
 import { createTwiggyMcpServer } from "../mcp/server.js";
 import { listUserOrders, viewCart } from "../services/commerceService.js";
 
-const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function generateStreamWithRetry(
